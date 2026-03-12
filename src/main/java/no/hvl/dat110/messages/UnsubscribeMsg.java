@@ -2,16 +2,25 @@ package no.hvl.dat110.messages;
 
 public class UnsubscribeMsg extends Message {
 
-	// message sent from client to unsubscribe on a topic 
-
-    public UnsubscribeMsg(String user, String topic) {
-
+    private String topic;
+    // TODO:
+    // Implement objectvariables, constructor, get/set-methods, and toString method
+    public UnsubscribeMsg(String name, String topic) {
+        super(MessageType.UNSUBSCRIBE, name);
+        this.topic = topic;
     }
 
-	// TODO:
-	// Implement object variables - a topic is required
+    public void setTopic(String topic) {
+        this.topic = topic;
+    }
 
-	// Complete the constructor, get/set-methods, and toString method
-	// as described in the project text
+    public String getTopic() {
+        return topic;
+    }
+
+    @Override
+    public String toString() {
+        return "Message [topic=" + topic + ", type=" + getType() + ", user=" + getUser() + "]";
+    }
 	
 }
